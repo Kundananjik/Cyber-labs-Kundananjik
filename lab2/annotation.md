@@ -1,0 +1,12 @@
+| # | Packet # | Time      | Src IP:Port         | Dst IP:Port         | Proto   | Flags/TLS Type                          | Seq/Ack              | Length | Note                                      |
+|---|----------|-----------|---------------------|---------------------|---------|-----------------------------------------|----------------------|--------|-------------------------------------------|
+| 1 | 1        | 0.000000  | 172.31.33.247:44840 | 185.27.134.119:443  | TCP     | SYN                                     | Seq=0, Ack=0         | 74     | Client initiates TCP 3-way handshake.     |
+| 2 | 2        | 0.445984  | 185.27.134.119:443  | 172.31.33.247:44840 | TCP     | SYN, ACK                                | Seq=0, Ack=1         | 74     | Server responds with SYN-ACK.             |
+| 3 | 3        | 0.446795  | 172.31.33.247:44840 | 185.27.134.119:443  | TCP     | ACK                                     | Seq=1, Ack=1         | 66     | Client completes 3-way handshake.         |
+| 4 | 4        | 0.491626  | 172.31.33.247:44840 | 185.27.134.119:443  | TLSv1.3 | Client Hello (SNI=streamhive.42web.io)  | Seq=1, Ack=1         | 1772   | TLS handshake begins with ClientHello.    |
+| 5 | 5        | 1.410816  | 172.31.33.247:44840 | 185.27.134.119:443  | TCP     | [Retransmission] PSH, ACK               | Seq=1189, Ack=1      | 584    | Client retransmits part of handshake data.|
+| 6 | 6        | 6.147471  | 172.31.33.247:44840 | 185.27.134.119:443  | TCP     | [Retransmission] ACK (1188 bytes data)  | Seq=1, Ack=1         | 1254   | Client retransmits more handshake data.   |
+| 7 | 7        | 7.411575  | 185.27.134.119:443  | 172.31.33.247:44840 | TCP     | ACK                                     | Seq=1, Ack=854       | 66     | Server acknowledges client data (partial).|
+| 8 | 8        | 7.428043  | 185.27.134.119:443  | 172.31.33.247:44840 | TCP     | ACK                                     | Seq=1, Ack=1707      | 66     | Server acknowledges more client data.     |
+| 9 | 9        | 7.428046  | 185.27.134.119:443  | 172.31.33.247:44840 | TLSv1.3 | Server Hello + Change Cipher Spec + App | Seq=1, Ack=1707      | 3380   | ServerHello and encrypted handshake data. |
+|10 | 10       | 7.428241  | 172.31.33.247:44840 | 185.27.134.119:443  | TCP     | ACK                                     | Seq=1707, Ack=3315   | 66     | Client ACKs server’s ServerHello/data.    |
