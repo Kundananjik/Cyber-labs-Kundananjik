@@ -2,6 +2,6 @@
 
 ## Resolved Host Ip
 
-The rwaolved Ip adrress for the target host, streamhive.42web.io, is:
+The resolved Ip adrress for the target host, streamhive.42web.io, is:
 
 185.27.134.119
